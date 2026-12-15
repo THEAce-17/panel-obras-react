@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api/cliente.js";
+import Asistente from "../components/Asistente.jsx";
 import Aviso from "../components/Aviso.jsx";
 import Cargando from "../components/Cargando.jsx";
 import FormElemento from "../components/FormElemento.jsx";
@@ -101,6 +102,8 @@ export default function ObraDetalle() {
 
       {mensaje && <p className="toast" role="status">{mensaje}</p>}
       <Aviso>{error}</Aviso>
+
+      <Asistente obraId={Number(id)} onAgregado={async (n) => { avisar(`${n} elemento(s) agregado(s) por el asistente`); await recargar(); }} />
 
       <div className="rejilla">
         <section className="tarjeta">

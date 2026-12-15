@@ -53,7 +53,8 @@ async function renovarToken() {
 
 export async function pedir(ruta, { metodo = "GET", cuerpo, autenticado = true, reintento = true } = {}) {
   const headers = { Accept: "application/json" };
-  if (cuerpo !== undefined) headers["Content-Type"] = "application/json";
+  const esFormulario = typeof FormData !== "undefined" && cuerpo instanceof FormData;
+  if (cuerpo !== undefined && !esFormulario) headers["Content-Type"] = "application/json";
   const actuales = tokens.leer();
   if (autenticado && actuales?.access) headers.Authorization = `Bearer ${actuales.access}`;
 
@@ -62,7 +63,7 @@ export async function pedir(ruta, { metodo = "GET", cuerpo, autenticado = true, 
     respuesta = await fetch(`${API_URL}${ruta}`, {
       method: metodo,
       headers,
-      body: cuerpo !== undefined ? JSON.stringify(cuerpo) : undefined,
+      body: cuerpo === undefined ? undefined : esFormulario ? cuerpo : JSON.stringify(cuerpo),
     });
   } catch {
     throw new ErrorApi("No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.", 0, null);
@@ -102,4 +103,13 @@ export const api = {
   crearElemento: (datos) => pedir("/elementos/", { metodo: "POST", cuerpo: datos }),
   actualizarElemento: (id, datos) => pedir(`/elementos/${id}/`, { metodo: "PATCH", cuerpo: datos }),
   eliminarElemento: (id) => pedir(`/elementos/${id}/`, { metodo: "DELETE" }),
+  crearElementosLote: (obraId, elementos) => pedir(`/obras/${obraId}/elementos-lote/`, { metodo: "POST", cuerpo: { elementos } }),
+
+  estadoAsistente: () => pedir("/asistente/estado/"),
+  interpretar(texto, imagen) {
+    const datos = new FormData();
+    if (texto) datos.append("texto", texto);
+    if (imagen) datos.append("imagen", imagen);
+    return pedir("/asistente/interpretar/", { metodo: "POST", cuerpo: datos });
+  },
 };

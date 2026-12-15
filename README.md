@@ -3,7 +3,7 @@
 [![Tests y publicación](https://github.com/THEAce-17/panel-obras-react/actions/workflows/pages.yml/badge.svg)](https://github.com/THEAce-17/panel-obras-react/actions/workflows/pages.yml)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-15%20tests-6E9F18?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-20%20tests-6E9F18?logo=vitest&logoColor=white)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
 **[Abrir el panel en línea](https://theace-17.github.io/panel-obras-react/)**: entra con el botón **"Probar con la cuenta demo"**.
@@ -11,6 +11,12 @@
 Frontend en **React** para gestionar obras de construcción: registrar losas, muros, pilares, vigas y fundaciones, y obtener el volumen de hormigón, la superficie de moldaje y el presupuesto. Todos los datos y cálculos vienen de mi **[API REST en Django](https://github.com/THEAce-17/api-cubicacion-moldajes)**, publicada en Render.
 
 ![Detalle de una obra](docs/captura.png)
+
+## Asistente con IA
+
+Describe los elementos como en obra (*"dos muros de 5 por 2,4 espesor 15; 4 pilares de 30x30 de 2,5 m"*) o sube la foto de un plano. La API los interpreta con **Claude** y devuelve una **propuesta editable**: revisas tipo, medidas y cantidad, ves la confianza de cada elemento y las advertencias, y confirmas. **Nada se guarda sin tu confirmación**, y todo se agrega en una sola operación de todo o nada.
+
+![Asistente con IA](docs/asistente.png)
 
 ## Qué demuestra este proyecto
 
@@ -20,7 +26,8 @@ Frontend en **React** para gestionar obras de construcción: registrar losas, mu
 - **Estado y contexto**: `AuthContext` para la sesión y hooks (`useState`, `useEffect`, `useCallback`).
 - **Validación de formularios** antes de llamar a la API (acepta coma o punto decimal) y errores de la API traducidos al español.
 - **Experiencia real con servidor gratuito**: aviso cuando el servidor está "despertando".
-- **Tests** con Vitest y Testing Library (cliente HTTP con `fetch` simulado, componentes y formato).
+- **IA con el humano en el ciclo**: propuesta editable con validación en el cliente y en el servidor, subida de imágenes con `FormData` y control de tipo y tamaño.
+- **Tests** con Vitest y Testing Library (cliente HTTP con `fetch` simulado, componentes, flujo completo del asistente).
 - **CI/CD**: GitHub Actions corre los tests, compila y publica en GitHub Pages en cada `push`.
 
 ## Arquitectura
@@ -68,7 +75,7 @@ Por defecto usa la API publicada. Para usar la API en tu PC, copia `.env.example
 src/
 ├── api/cliente.js          # fetch + JWT + renovación de token
 ├── context/AuthContext.jsx # sesión del usuario
-├── components/             # Layout, RutaPrivada, FormElemento, Resumen, Cargando…
+├── components/             # Layout, RutaPrivada, FormElemento, Resumen, Asistente, Cargando…
 ├── pages/                  # Login, Registro, Obras, ObraDetalle, CalculoRapido
 ├── utils/                  # formato chileno (CLP, decimales) y tipos de elemento
 └── styles.css
