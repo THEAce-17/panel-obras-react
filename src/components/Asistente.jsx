@@ -12,7 +12,7 @@ const EJEMPLOS = [
   "4 pilares de 30x30 de 2,5 m y viga V-1 luz 4 m 20x50",
   "losa de 8 x 6 espesor 15; 6 zapatas de 1,2x1,2 altura 60 cm",
 ];
-const NOMBRE_PROVEEDOR = { claude: "Claude (IA)", openai: "OpenAI (IA)", reglas: "Intérprete local" };
+const NOMBRE_PROVEEDOR = { gemini: "Gemini (IA)", claude: "Claude (IA)", openai: "OpenAI (IA)", reglas: "Intérprete local" };
 
 /** Valida una fila editada antes de enviarla a la API. Devuelve un mensaje o null. */
 export function errorFila(f) {
@@ -127,6 +127,11 @@ export default function Asistente({ obraId, onAgregado }) {
         Describe los elementos como los dirías en obra{aceptaImagenes ? " o sube la foto de un plano" : ""}. Revisas la
         propuesta antes de guardarla.
       </p>
+      {estado?.proveedor === "gemini" && (
+        <p className="nota asistente__privacidad">
+          🔒 Demo con el plan gratuito de Gemini: Google puede revisar lo que envías. No subas planos ni datos reales o confidenciales.
+        </p>
+      )}
 
       <form className="asistente__form" onSubmit={interpretar}>
         <label className="campo campo--ancho">

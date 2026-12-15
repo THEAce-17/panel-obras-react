@@ -89,6 +89,13 @@ describe("Asistente", () => {
     expect(globalThis.fetch.mock.calls.some(([u]) => u.includes("elementos-lote"))).toBe(false);
   });
 
+  it("con Gemini gratis avisa sobre la privacidad de los datos", async () => {
+    enrutar({ "/asistente/estado/": () => respuesta(200, { proveedor: "gemini", modelo: "gemini-3.6-flash", acepta_imagenes: true }) });
+    render(<Asistente obraId={1} />);
+    expect(await screen.findByText("Gemini (IA)")).toBeInTheDocument();
+    expect(screen.getByText(/Google puede revisar/)).toBeInTheDocument();
+  });
+
   it("muestra el límite de uso de la API", async () => {
     enrutar({
       "/asistente/estado/": () => respuesta(200, { proveedor: "claude", modelo: "x", acepta_imagenes: true }),

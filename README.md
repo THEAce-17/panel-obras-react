@@ -3,7 +3,7 @@
 [![Tests y publicación](https://github.com/THEAce-17/panel-obras-react/actions/workflows/pages.yml/badge.svg)](https://github.com/THEAce-17/panel-obras-react/actions/workflows/pages.yml)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-20%20tests-6E9F18?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-21%20tests-6E9F18?logo=vitest&logoColor=white)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 
 **[Abrir el panel en línea](https://theace-17.github.io/panel-obras-react/)**: entra con el botón **"Probar con la cuenta demo"**.
@@ -14,7 +14,7 @@ Frontend en **React** para gestionar obras de construcción: registrar losas, mu
 
 ## Asistente con IA
 
-Describe los elementos como en obra (*"dos muros de 5 por 2,4 espesor 15; 4 pilares de 30x30 de 2,5 m"*) o sube la foto de un plano. La API los interpreta con **Claude** y devuelve una **propuesta editable**: revisas tipo, medidas y cantidad, ves la confianza de cada elemento y las advertencias, y confirmas. **Nada se guarda sin tu confirmación**, y todo se agrega en una sola operación de todo o nada.
+Describe los elementos como en obra (*"dos muros de 5 por 2,4 espesor 15; 4 pilares de 30x30 de 2,5 m"*) o sube la foto de un plano. La API los interpreta con **Gemini** (o Claude, según la configuración del servidor) y devuelve una **propuesta editable**: revisas tipo, medidas y cantidad, ves la confianza de cada elemento y las advertencias, y confirmas. **Nada se guarda sin tu confirmación**, y todo se agrega en una sola operación de todo o nada.
 
 ![Asistente con IA](docs/asistente.png)
 

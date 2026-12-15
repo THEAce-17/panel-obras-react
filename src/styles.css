@@ -176,3 +176,4 @@ textarea:focus { outline: 3px solid rgba(242, 183, 5, .45); border-color: var(--
 .confianza--alta { background: #eef8f2; color: var(--exito); }
 .confianza--media { background: #fbf7e8; color: #8a6a00; }
 .confianza--baja { background: #fff6f5; color: var(--error); }
+.asistente__privacidad { background: #f1f4f8; border-radius: 6px; padding: 6px 10px; }
